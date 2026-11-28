@@ -5,39 +5,167 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Datenschutzerklärung für Wurzelplan · Odd Seed Software</title>
+  <link rel="icon" type="image/png" href="./wurzelplan-icon.png">
   <style>
+    @font-face {
+      font-family: "Pixelify Sans";
+      src: url("./pixelify-sans.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light;
       font: 100%/1.65 system-ui, sans-serif;
-      color: #1c2822;
-      background: #f4f5ed;
+      --garden-green: #2f5639;
+      --forest: #203c29;
+      --ink: #282d24;
+      --parchment: #fff7e6;
+      --gold: #d7af55;
+      --wood: #9b6835;
+      --display: "Pixelify Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #ebece1;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 45rem; margin-inline: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
-    header { display: grid; gap: .75rem; padding-block: 1rem 1.5rem; }
-    h1, h2, h3 { line-height: 1.2; }
-    h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); }
-    h2 { font-size: 1.5rem; }
-    h3 { font-size: 1.18rem; }
-    header p, nav { margin: 0; }
-    .brand { color: #346044; font-weight: 650; }
-    .revision { color: #46534a; }
+    .masthead {
+      background: var(--garden-green);
+      color: #fff8e2;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .masthead-inner {
+      max-width: 60rem;
+      margin-inline: auto;
+      padding: .8rem clamp(1rem, 4vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .brand-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid #d7af5580;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .wordmark { display: grid; gap: .12rem; min-width: 0; overflow-wrap: anywhere; }
+    .wordmark strong { font: 600 1.5rem/1 var(--display); }
+    .wordmark small { color: #f1e3b9; font-size: .8rem; }
+
+    main {
+      max-width: 60rem;
+      margin-inline: auto;
+      padding: clamp(1rem, 4vw, 3rem) clamp(.75rem, 4vw, 2rem) 4rem;
+    }
+
+    .cover {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.4rem, 5vw, 3.4rem);
+      padding-inline-end: clamp(9rem, 23vw, 17rem);
+      color: var(--forest);
+      background:
+        linear-gradient(105deg, #fff4daee 8%, #fff1d4b5 100%),
+        url("./garden-paper.webp") center / cover var(--parchment);
+      border: 2px solid #976735;
+      box-shadow: inset 0 0 0 2px #f5d6a2, inset 0 0 0 3px #b78953, 0 4px 0 #a982593b;
+      border-radius: .55rem;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-block-start: -1rem;
+      inset-inline-end: -1rem;
+      width: clamp(10rem, 27vw, 18rem);
+      aspect-ratio: 1;
+      background: url("./garden-vine.webp") center right / contain no-repeat;
+      transform: scaleX(-1);
+      pointer-events: none;
+    }
+
+    h1, h2, h3 { line-height: 1.2; color: var(--forest); }
+    h1, .english-heading { font-family: var(--display); font-weight: 650; }
+    h1 { margin: 0; font-size: clamp(1.55rem, 4.8vw, 3.35rem); overflow-wrap: anywhere; }
+    h1 span { display: block; }
+    h2 { font-size: 1.34rem; }
+    h3 { font-size: 1.23rem; }
+    .revision { margin: .8rem 0 0; color: #654f34; font-size: .9rem; }
+    .cover nav, #en nav { margin-top: 1rem; }
     address { font-style: normal; }
-    a { color: #174e3b; text-underline-offset: .16em; overflow-wrap: anywhere; }
-    a:focus-visible { outline: 2px solid #174e3b; outline-offset: 3px; }
-    section + section, #en { border-top: 1px solid #c8d1c3; margin-top: 1.5rem; padding-top: .4rem; }
+    a { color: #245636; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--garden-green); outline-offset: 4px; }
+    .language-link {
+      display: inline-block;
+      padding: .35rem .75rem;
+      border: 1px solid #896339;
+      border-radius: .25rem;
+      background: #fff8e7;
+      box-shadow: 0 2px 0 #b28b5f;
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .language-link:hover { background: #f7e5bb; }
+    .policy {
+      margin-top: 1.75rem;
+      padding: clamp(1rem, 5vw, 3.1rem);
+      background: #fdf9ee;
+      border: 1px solid #c7b38c;
+      border-radius: .4rem;
+    }
+
+    .policy h2, .policy h3 { margin: 0 0 .65rem; }
+    .policy p { margin: .65rem 0 0; }
+    .policy section + section { margin-top: 1.55rem; padding-top: 1.3rem; border-top: 1px solid #ded0b2; }
+    #en { border-top: 2px solid var(--wood); }
+    #en section:first-of-type { margin-top: 1.55rem; }
+    .policy .english-heading { font-size: clamp(1.65rem, 4.5vw, 2.25rem); }
+    #de, #en { scroll-margin-block-start: 1rem; }
+
+    @media (max-width: 42rem) {
+      .cover { padding-inline-end: clamp(1.1rem, 5vw, 2rem); }
+      .cover::before { inset-block-start: -1.4rem; inset-inline-end: -1.8rem; width: 8rem; }
+    }
+
+    @media (max-width: 25rem) {
+      .cover::before { inset-inline-end: -1.1rem; width: 7rem; }
+      .cover { padding-block-start: 1.7rem; }
+    }
+
+    @media (max-width: 20rem) {
+      .masthead-inner { gap: .6rem; }
+      .wordmark strong { font-size: clamp(1rem, 7vw, 1.5rem); }
+      .cover { padding-inline: .9rem; }
+      h1 { font-size: clamp(1.2rem, 7.5vw, 1.55rem); }
+    }
   </style>
 </head>
 <body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <img class="brand-icon" src="./wurzelplan-icon.png" alt="" width="44" height="44">
+      <div class="wordmark">
+        <strong>Wurzelplan</strong>
+        <small>Odd Seed Software</small>
+      </div>
+    </div>
+  </header>
   <main>
-    <header>
-      <p class="brand">Odd Seed Software</p>
-      <h1 id="de">Datenschutzerklärung für Wurzelplan</h1>
+    <header id="de" class="cover">
+      <h1 id="de-title">Datenschutz&shy;erklärung <span>für Wurzelplan</span></h1>
       <p class="revision">Stand <time datetime="2026-11-28">28. November 2026</time></p>
-      <nav aria-label="Sprache"><a href="#en" lang="en">Read in English</a></nav>
+      <nav aria-label="Sprache"><a class="language-link" href="#en" lang="en">Read in English</a></nav>
     </header>
-    <article aria-labelledby="de">
+    <article class="policy" aria-labelledby="de-title">
       <section>
         <h2>Verantwortlicher und Kontakt</h2>
         <address>
@@ -75,10 +203,10 @@
         <p>Bei uns gespeicherte personenbezogene Daten kannst du über den oben genannten Kontakt erfragen. Nach Maßgabe der DSGVO kannst du Berichtigung, Löschung, Einschränkung oder Datenübertragung verlangen und einer Verarbeitung widersprechen. Du kannst dich bei einer <a href="https://www.lda.brandenburg.de/">Datenschutzaufsichtsbehörde</a> beschweren.</p>
       </section>
     </article>
-    <article id="en" lang="en" aria-labelledby="en-title">
-      <h2 id="en-title">Wurzelplan privacy policy</h2>
+    <article id="en" class="policy" lang="en" aria-labelledby="en-title">
+      <h2 id="en-title" class="english-heading">Wurzelplan privacy policy</h2>
       <p class="revision">Last updated <time datetime="2026-11-28">28 November 2026</time></p>
-      <nav aria-label="Language"><a href="#de" lang="de">Auf Deutsch lesen</a></nav>
+      <nav aria-label="Language"><a class="language-link" href="#de" lang="de">Auf Deutsch lesen</a></nav>
       <section>
         <h3>Controller and contact</h3>
         <address>
